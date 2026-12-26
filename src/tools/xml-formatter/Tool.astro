@@ -1,0 +1,27 @@
+---
+import type { Locale } from '../../i18n/locales';
+import { uiText } from '../../i18n/catalog';
+import Workbench from '../../components/Workbench.astro';
+import en from '../../i18n/ui/en/xml-formatter.json';
+interface Props {
+  locale: Locale;
+}
+const text = uiText(en, 'xml-formatter', Astro.props.locale);
+---
+
+<Workbench
+  labels={{
+    reset: text.reset,
+    error: text.error,
+    source: text.source,
+    indent: text.indent,
+    result: text.result,
+    copy: text.copy,
+    copied: text.copied,
+    hint: text.hint,
+  }}
+/>
+<script>
+  import { utilities } from '../../lib/workbench/utilities';
+  utilities('xml');
+</script>

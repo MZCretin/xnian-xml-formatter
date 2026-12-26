@@ -1,0 +1,218 @@
+---
+interface Props {
+  labels: Record<string, string>;
+}
+---
+
+<section class="tool workbench" data-nosnippet data-workbench={JSON.stringify(Astro.props.labels)}>
+  <div class="tool-body">
+    <div class="controls">{Astro.props.labels.hint && <p class="tip">{Astro.props.labels.hint}</p>}</div>
+    <div class="results">
+      <div class="preview"></div>
+      <output aria-live="polite"></output>
+      <div class="downloads"></div>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .workbench .tool-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+  }
+  .workbench :is(.controls, .results, .downloads, .preview, output) {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .workbench :is(.downloads, .preview, output):empty {
+    display: none;
+  }
+  .workbench .results {
+    padding: clamp(0.8rem, 2vw, 1.5rem);
+    border: 1px solid #54727b;
+    border-radius: 1rem;
+    background: #0d1920;
+    overflow-wrap: anywhere;
+  }
+  .workbench .results:has(> .preview:empty + output:empty + .downloads:empty) {
+    display: none;
+  }
+  .workbench .line {
+    display: flex;
+    gap: 0.6rem;
+    align-items: end;
+    flex-wrap: wrap;
+  }
+  .workbench .line label {
+    flex: 1 1 6rem;
+  }
+  .workbench label {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .workbench :is(input, select, textarea, button, canvas) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .workbench :is(input, select, textarea) {
+    width: 100%;
+    font: inherit;
+    box-sizing: border-box;
+  }
+  .workbench input[type='checkbox'] {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+  .workbench textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+  .workbench canvas {
+    display: block;
+    margin: auto;
+    height: auto;
+    border-radius: 0.4rem;
+  }
+  .workbench .stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid #30444d;
+  }
+  .workbench strong {
+    font-size: 1.2rem;
+    color: #6ee4c6;
+    font-variant-numeric: tabular-nums;
+  }
+  .workbench .stat:first-child strong {
+    font-size: 1.65rem;
+  }
+  .workbench .pad {
+    padding: 1rem;
+    background: #20323b;
+    line-height: 1.8;
+    border-radius: 0.6rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .workbench .pad:focus {
+    outline: 2px solid #6ee4c6;
+  }
+  .workbench .good {
+    color: #68e9ba;
+  }
+  .workbench .bad {
+    background: #913839;
+    color: white;
+  }
+  .workbench .downloads a {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  @media (max-width: 760px) {
+    .workbench .tool-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .workbench .tip {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-inline-start: 3px solid var(--accent);
+    background: #15282b;
+    color: #c0d8dc;
+    font-size: 0.94rem;
+  }
+  .workbench [hidden] {
+    display: none !important;
+  }
+  .workbench input[type='file'] {
+    border: 1px dashed #5a7784;
+    padding: 0.65rem;
+    border-radius: 0.6rem;
+  }
+  .workbench input::file-selector-button {
+    border: 0;
+    background: #24444c;
+    color: #aff5e2;
+    border-radius: 0.4rem;
+    padding: 0.55rem 0.8rem;
+    cursor: pointer;
+    margin-inline-end: 0.7rem;
+  }
+  .workbench .line:has(input[type='time']) {
+    padding-bottom: .8rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .workbench .line:has(input[type='time']) > span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .workbench input:is([type='date'], [type='color'], [type='time']) {
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--line);
+    background: #0f1418;
+    color: inherit;
+    min-height: 2.85rem;
+    border-radius: 0.55rem;
+    color-scheme: dark;
+  }
+  .workbench input[type='range'],
+  .workbench input[type='checkbox'] {
+    accent-color: var(--accent);
+  }
+  .workbench label:has(input[type='checkbox']) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+  }
+  .workbench .line label:has(select) {
+    flex-basis: 10.5rem;
+  }
+
+  .workbench .controls .controls .line {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+  }
+  .workbench .controls .controls label:first-child {
+    flex-basis: 100%;
+  }
+  .workbench .controls .controls label:not(:first-child) {
+    flex-basis: 4rem;
+  }
+  .workbench .controls .controls .button {
+    padding-inline: 0.85rem;
+  }
+  .workbench .results:has(.downloads a) .downloads {
+    order: -1;
+  }
+  .workbench .line > span {
+    flex: 1 1 100%;
+    overflow-wrap: anywhere;
+  }
+  .workbench .preview canvas {
+    max-height: 65vh;
+    object-fit: contain;
+  }
+  .workbench .controls:has(input[type='time']) + .results,
+  .workbench .results:has(.preview canvas:not([hidden])) {
+    position: sticky;
+    top: 1rem;
+  }
+  @media (max-width: 760px) {
+    .workbench .controls:has(input[type='time']) + .results,
+    .workbench .results:has(.preview canvas:not([hidden])) {
+      position: static;
+    }
+    .workbench .controls:has(input[type='color']) textarea {
+      min-height: 4rem;
+    }
+  }
+</style>

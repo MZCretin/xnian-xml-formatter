@@ -1,0 +1,10 @@
+{
+  "reset": "Reset",
+  "error": "Use valid XML without a DOCTYPE and check the length and nesting depth.",
+  "source": "Input",
+  "indent": "Indentation",
+  "result": "Result",
+  "copy": "Copy",
+  "copied": "Copied",
+  "hint": "Paste XML without a DOCTYPE. Use up to 300000 characters and select the indentation style. This does not validate a schema."
+}
